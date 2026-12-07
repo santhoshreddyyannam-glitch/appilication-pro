@@ -1,13 +1,14 @@
-import java.util.*;
-
 class Solution {
     public String frequencySort(String s) {
-        int[] freq = new int[128];
-        for (char c : s.toCharArray()) freq[c]++;
+        int[] f = new int[128];
+        for (char c : s.toCharArray()) f[c]++;
         StringBuilder sb = new StringBuilder();
-        s.chars().boxed()
-        .sorted((a, b) -> freq[b] != freq[a] ? freq[b] - freq[a] : a - b)
-        .forEach(c -> sb.append((char) (int) c));
+        while (sb.length() < s.length()) {
+            int max = 0;
+            for (int i = 1; i < 128; i++) if (f[i] > f[max]) max = i;
+            for (int k = f[max]; k > 0; k--) sb.append((char) max);
+            f[max] = 0;
+        }
         return sb.toString();
     }
 }
